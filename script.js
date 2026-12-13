@@ -312,6 +312,20 @@ function openTransaction(item) {
   form.elements.date.value = item ? item.date : dateKey();
   if (item) { form.elements.type.value = item.type; form.elements.description.value = item.description; form.elements.amount.value = (item.amount / 100).toFixed(2); form.elements.category.value = item.category; }
   dialog.showModal();
+  fitTransactionDialog();
+}
+function fitTransactionDialog() {
+  const viewport = window.visualViewport;
+  if (!dialog.open || !viewport || getComputedStyle($('.nav')).position !== 'fixed') return;
+  // The visible area gets shorter when a touch keyboard opens.
+  dialog.style.setProperty('--dialog-height', `${viewport.height}px`);
+  dialog.style.setProperty('--dialog-top', `${viewport.offsetTop}px`);
+  const field = document.activeElement;
+  if (!dialog.contains(field) || field === dialog) return;
+  const panel = dialog.getBoundingClientRect();
+  const control = field.getBoundingClientRect();
+  if (control.bottom > panel.bottom - 8) dialog.scrollTop += control.bottom - panel.bottom + 8;
+  else if (control.top < panel.top + 8) dialog.scrollTop -= panel.top + 8 - control.top;
 }
 let greetingTimer;
 function updateGreeting() {
@@ -337,6 +351,7 @@ function showView(id) {
     if (button.dataset.view === id) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
+  if (getComputedStyle($('.nav')).position === 'fixed') window.scrollTo(0, 0);
 }
 document.querySelectorAll('.nav button').forEach(button => button.addEventListener('click', () => {
   showView(button.dataset.view);
@@ -352,6 +367,8 @@ $('#set-budget').addEventListener('click', () => {
   budgetForm.elements.limit.focus();
 });
 document.querySelectorAll('.add-trigger').forEach(button => button.addEventListener('click', () => openTransaction()));
+window.visualViewport?.addEventListener('resize', fitTransactionDialog);
+window.visualViewport?.addEventListener('scroll', fitTransactionDialog);
 $('#close-dialog').addEventListener('click', () => dialog.close());
 form.addEventListener('submit', event => {
   event.preventDefault();
