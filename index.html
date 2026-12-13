@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Tracker</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+</head>
+<body>
+<!-- Original inline SVG symbols; no external assets or internet required. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><circle cx="3" cy="5" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="19" r="1"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 9-9"/></symbol>
+<symbol id="report" viewBox="0 0 24 24"><path d="M3 20h18M5 17v-5h4v5M11 17V8h4v9M17 17V4h4v13"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M4 6 16 2l2 4M21 11h-6a2 2 0 0 0 0 5h6"/><path d="M16 13.5h.1"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><path d="M4 3v7c0 3 6 3 6 0V3M7 3v18M17 3c-3 0-4 7-2 10h4V3zM19 13v8"/></symbol>
+<symbol id="bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M4 12h16M7 19v3M17 19v3M7 15h1M16 15h1M7 7h10"/></symbol>
+</defs></svg>
+<div class="layout">
+<aside class="sidebar"><header class="brand"><div class="moon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 40 40"><path fill="white" d="M27 6A15 15 0 1 0 34 28 14 14 0 0 1 27 6Z"/><path fill="white" d="m32 5 1.5 4.5L38 11l-4.5 1.5L32 17l-1.5-4.5L26 11l4.5-1.5Z"/></svg></div><h1>Budget Tracker ♡</h1><svg class="ribbon" viewBox="0 0 180 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 14h176M90 14c-28-25-30 20 0 0 28-25 30 20 0 0m0 0-12 17m12-17 12 17"/></svg></header>
+<nav class="nav" aria-label="Main navigation"><button type="button" data-view="dashboard" aria-controls="dashboard" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#home"/></svg>Dashboard</button><button type="button" data-view="records" aria-controls="records"><svg class="icon" aria-hidden="true"><use href="#list"/></svg>Transactions</button><button type="button" data-view="budgets" aria-controls="budgets"><svg class="icon" aria-hidden="true"><use href="#target"/></svg>Budgets</button><button type="button" data-view="reports" aria-controls="reports"><svg class="icon" aria-hidden="true"><use href="#report"/></svg>Reports</button></nav>
+<svg class="waves" viewBox="0 0 250 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35Q50 7 110 42T250 25V100H0Z" fill="#b8c8e8"/><path d="M0 72Q65 30 140 70T250 45V100H0Z" fill="#9db3df"/></svg></aside>
+<main class="main">
+<section id="dashboard" class="view" aria-labelledby="greeting"><header class="greeting"><h2 id="greeting" tabindex="-1">Dashboard</h2><p>Here's your financial overview. Totals are all-time.</p></header>
+<div class="summary"><article class="card stat balance"><div class="bubble"><svg class="icon" aria-hidden="true"><use href="#wallet"/></svg></div><div><span class="stat-label">Balance</span><strong class="amount" id="balance">₱0.00</strong></div></article><article class="card stat income"><div class="bubble"><svg class="icon" aria-hidden="true"><use href="#up"/></svg></div><div><span class="stat-label">Income</span><strong class="amount" id="income">₱0.00</strong></div></article><article class="card stat expenses"><div class="bubble"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></div><div><span class="stat-label">Expenses</span><strong class="amount" id="expenses">₱0.00</strong></div></article></div>
+<div class="middle"><section class="card panel"><h3>Monthly Budget</h3><p class="scope">Current month</p><div class="budget-content"><div class="budget-line"><div id="budget-summary"></div><strong id="budget-percent"></strong></div><div class="progress" hidden role="progressbar" aria-label="Monthly budget used" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill"></div></div><p id="budget-message" class="scope" hidden></p><button class="primary" id="set-budget" type="button" hidden>Set Budget</button></div></section>
+<section class="card panel"><h3>Spending by Category</h3><p class="scope">Current month</p><div class="chart-content"><div class="donut" role="img"><div class="donut-inner"><strong id="chart-total">₱0.00</strong><span>Total Spent</span></div></div><p class="empty-state" id="chart-empty">No expenses this month.</p><ul class="legend" id="legend" hidden></ul></div></section></div>
+<section class="card panel"><div class="section-top"><h3>Recent Transactions</h3><button class="primary add-trigger" type="button"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Add Transaction</button></div><ul class="transaction-list" id="recent-list"></ul></section></section>
+<section id="records" class="view" aria-labelledby="records-heading" hidden><header class="greeting"><h2 id="records-heading" tabindex="-1">Transactions</h2><p>Manage your income and expenses.</p></header><section class="card panel"><div class="section-top"><h3>Transaction history</h3><button class="primary add-trigger" type="button"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Add Transaction</button></div><div class="filters"><label>Search<input id="search" type="search" placeholder="Search descriptions"></label><label>Category<select id="category-filter"><option value="">All categories</option><option>Food</option><option>Transport</option><option>School</option><option>Others</option><option>Allowance</option></select></label><label>Type<select id="type-filter"><option value="">All types</option><option>Income</option><option>Expense</option></select></label></div><ul class="transaction-list" id="history-list"></ul></section></section>
+<section id="budgets" class="view" aria-labelledby="budgets-heading" hidden><header class="greeting"><h2 id="budgets-heading" tabindex="-1">Budgets</h2><p>Keep your spending within your limits.</p></header><section class="card panel"><h3>Monthly budget</h3><p class="scope">Set a limit for the selected month.</p><form id="budget-form" novalidate><label>Month<input type="month" name="month" required></label><label>Monthly spending limit (₱)<input name="limit" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><p class="error" id="budget-error" role="alert"></p><div><button class="primary" type="submit">Save Budget</button></div></form><p id="budget-detail" aria-live="polite"></p></section></section>
+<section id="reports" class="view" aria-labelledby="reports-heading" hidden>
+  <header class="greeting">
+    <h2 id="reports-heading" tabindex="-1">Reports</h2>
+    <p>Understand your spending habits.</p>
+  </header>
+  <div class="report-controls">
+    <label for="report-month">Month and year</label>
+    <input id="report-month" type="month" min="1000-01" max="9999-12" required aria-describedby="report-message">
+    <p class="error" id="report-message" role="status" hidden></p>
+    <p class="report-budget" id="report-budget" hidden></p>
+  </div>
+  <div id="report-results">
+    <dl id="report-totals" class="summary report-totals" aria-label="Selected month totals">
+      <div class="card stat income"><dt>Total income</dt><dd class="amount" id="report-income"></dd></div>
+      <div class="card stat expenses"><dt>Total expenses</dt><dd class="amount" id="report-expenses"></dd></div>
+      <div class="card stat balance"><dt>Net savings</dt><dd class="amount" id="report-net"></dd></div>
+    </dl>
+    <div class="report-grid">
+      <section class="card panel report-trend" aria-labelledby="trend-heading">
+        <h3 id="trend-heading">Income and Expenses</h3>
+        <p class="scope" id="trend-period"></p>
+        <ul class="chart-key" aria-label="Chart legend">
+          <li><span class="dot income-dot" aria-hidden="true"></span>Income</li>
+          <li><span class="dot expense-dot" aria-hidden="true"></span>Expenses</li>
+        </ul>
+        <div class="report-plot" id="trend-plot" aria-hidden="true"></div>
+        <p class="scope" id="trend-summary"></p>
+        <details class="chart-data">
+          <summary>View monthly figures</summary>
+          <table>
+            <thead><tr><th scope="col">Month</th><th scope="col">Income</th><th scope="col">Expenses</th></tr></thead>
+            <tbody id="trend-values"></tbody>
+          </table>
+        </details>
+      </section>
+      <section class="card panel" aria-labelledby="daily-heading">
+        <h3 id="daily-heading">Cumulative Daily Expenses</h3>
+        <p class="scope" id="daily-period"></p>
+        <div class="report-plot" id="daily-plot" aria-hidden="true"></div>
+        <p class="scope" id="daily-summary"></p>
+        <details class="chart-data">
+          <summary>View daily figures</summary>
+          <table>
+            <thead><tr><th scope="col">Day</th><th scope="col">Daily expenses</th><th scope="col">Running total</th></tr></thead>
+            <tbody id="daily-values"></tbody>
+          </table>
+        </details>
+      </section>
+      <section class="card panel" aria-labelledby="report-category-heading">
+        <h3 id="report-category-heading">Spending by Category</h3>
+        <p class="scope" id="category-period"></p>
+        <div class="chart-content report-category" id="report-breakdown">
+          <div class="donut" aria-hidden="true">
+            <div class="donut-inner"><strong id="report-chart-total"></strong><span>Total Spent</span></div>
+          </div>
+          <p class="empty-state" id="report-chart-empty">No expenses this month.</p>
+          <ul class="legend" id="report-list" aria-label="Spending by category" hidden></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+<p id="storage-status" class="error" role="alert"></p></main></div>
+<dialog id="transaction-dialog" aria-labelledby="dialog-title"><h3 id="dialog-title">Add Transaction</h3><form id="transaction-form" novalidate><label>Type<select name="type"><option>Expense</option><option>Income</option></select></label><label>Description<input name="description" required maxlength="80" placeholder="e.g. Lunch"></label><label>Amount (₱)<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Category<select name="category"><option>Food</option><option>Transport</option><option>School</option><option>Others</option><option>Allowance</option></select></label><label>Date<input type="date" name="date" required></label><p id="form-error" class="error" role="alert"></p><div class="actions"><button type="button" class="secondary" id="close-dialog">Cancel</button><button type="submit" class="primary" id="save-transaction">Add</button></div></form></dialog>
+<script src="script.js" defer></script>
+</body>
+</html>

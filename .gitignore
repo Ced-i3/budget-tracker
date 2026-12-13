@@ -1,0 +1,21 @@
+# Local assignment references. Keep these outside the public repository.
+/budget-tracker.html
+/codex-implementation-notes.md
+/Culminating Project (Final).pdf
+
+# Local deployment metadata, secrets, and private material.
+/.vercel/
+/.env
+/.env.*
+/private/
+*.pem
+*.key
+
+# Local editor files and temporary output.
+/.idea/
+/.vscode/
+/.DS_Store
+Thumbs.db
+/node_modules/
+/tmp/
+*.log
